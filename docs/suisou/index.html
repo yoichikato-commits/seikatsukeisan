@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水槽の水量計算ツール｜実際の水量（L）と底砂の量・ヒーターのW数がわかる｜生活計算</title>
+<meta name="description" content="水槽のサイズを入れるだけで、ガラスの厚みや底砂を引いた実際の水量（リットル）、必要な底砂の量（L・kg）、ヒーターのW数、ろ過能力、飼える魚の数の目安を計算できる無料ツールです。">
+<link rel="canonical" href="https://seikatsukeisan.com/suisou/">
+
+<meta property="og:title" content="水槽の水量計算ツール｜実際の水量（L）と底砂の量・ヒーターのW数がわかる｜生活計算">
+<meta property="og:description" content="水槽のサイズを入れるだけで、ガラスの厚みや底砂を引いた実際の水量（リットル）、必要な底砂の量（L・kg）、ヒーターのW数、ろ過能力、飼える魚の数の目安を計算できる無料ツールです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://seikatsukeisan.com/suisou/">
+<meta property="og:site_name" content="生活計算">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site-header"><div class="in"><a class="logo" href="../">生活<span>計算</span></a><nav><a href="../">ツール一覧</a><a href="../about/">運営者情報</a></nav></div></header>
+<div class="wrap">
+<p class="pr">本ページはプロモーション（楽天アフィリエイト）を含みます</p><p class="crumb"><a href="../">生活計算</a> ＞ 水槽の水量・底砂計算</p>
+<h1>水槽の水量・底砂計算ツール</h1>
+<p class="lead">水槽のサイズを選ぶか入力すると、ガラスの厚みや底砂の分を引いた実際の水量がわかります。底砂の量やヒーターのW数、飼える魚の数の目安もまとめて計算します。</p>
+
+<div class="card">
+  <h2>水量を計算する</h2>
+  <label for="preset">水槽のサイズ</label>
+  <select id="preset"></select>
+  <div class="row">
+    <div><label for="w">幅（cm）</label><input id="w" type="number" inputmode="decimal" min="0"></div>
+    <div><label for="d">奥行き（cm）</label><input id="d" type="number" inputmode="decimal" min="0"></div>
+  </div>
+  <div class="row">
+    <div><label for="h">高さ（cm）</label><input id="h" type="number" inputmode="decimal" min="0"></div>
+    <div><label for="t">ガラスの厚み（mm）</label><input id="t" type="number" inputmode="decimal" min="0"></div>
+  </div>
+  <div class="row">
+    <div><label for="sub">底砂の厚さ（cm）</label><input id="sub" type="number" inputmode="decimal" min="0" value="5"></div>
+    <div><label for="subType">底砂の種類</label><select id="subType"></select></div>
+  </div>
+  <label for="gap">水面から水槽のふちまで（cm）</label>
+  <input id="gap" type="number" inputmode="decimal" min="0" value="3">
+  <button id="calc">水量を計算</button>
+</div>
+
+<div class="card result" id="result">
+  <h2>実際の水量</h2>
+  <div class="big" id="rMain"></div>
+  <div class="range" id="rRange"></div>
+  <dl>
+    <dt>底砂の量</dt><dd id="rSub"></dd>
+    <dt>ヒーター</dt><dd id="rHeater"></dd>
+    <dt>ろ過能力</dt><dd id="rFilter"></dd>
+    <dt>魚の数</dt><dd id="rFish"></dd>
+    <dt>総重量</dt><dd id="rWeight"></dd>
+  </dl>
+  <div class="note">水換えの量や薬・水質調整剤の量は、この「実際の水量」をもとに計算すると正確です。60cm以上の水槽は総重量が大きくなるので、専用の水槽台を使ってください。</div>
+  <a class="shop" id="rShop" href="#" target="_blank" rel="sponsored noopener">この量の底砂を楽天で探す<small>ソイルはリットル、砂利はキロで売られています</small></a>
+  <a class="shop" id="rShop2" href="#" target="_blank" rel="sponsored noopener">このW数のヒーターを楽天で探す<small>熱帯魚の飼育には冬場のヒーターが欠かせません</small></a>
+</div>
+
+<div class="card faq">
+  <h2>計算のしくみ</h2>
+  <h3>カタログの容量と実際の水量が違うのはなぜ？</h3>
+  <p>カタログに書かれた容量は、多くの場合「外寸で計算した満水時の容量」です。実際にはガラスの厚み、底砂、水面からふちまでのすき間があるので、水量はその8割前後になります。60cm規格水槽（満水で約60L）なら、実際の水量は50L前後です。</p>
+  <h3>底砂の量はどうやって決める？</h3>
+  <p>水槽の底の面積（内寸）に底砂の厚さをかけて体積を出しています。水草を植えるならソイルで5〜8cm、魚だけなら砂利で3〜5cmが目安です。重さは、ソイル1Lあたり約1kg、大磯砂1Lあたり約1.6kgで換算しています。</p>
+  <h3>ヒーターのW数の目安は？</h3>
+  <p>室温が10℃前後まで下がる部屋で、水温を25℃前後に保つ場合、水量1Lあたり約2Wを目安に、市販の近いW数を選んでいます。暖房の効いた部屋なら1段階小さくてもかまいません。</p>
+  <h3>魚は何匹まで飼える？</h3>
+  <p>「魚の体長1cmにつき水1L」がよく使われる目安です。ネオンテトラのような体長3cmほどの小型魚なら、水量を3で割った数が上限の目安です。最初は少なめに入れて、ろ過が安定してから増やしましょう。</p>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"60cm水槽の実際の水量は？","acceptedAnswer":{"@type":"Answer","text":"60cm規格水槽（60×30×36cm）の満水容量は約60L強ですが、ガラスの厚みや底砂、水面のすき間を引いた実際の水量は50L前後です。"}},
+{"@type":"Question","name":"水槽で魚は何匹まで飼える？","acceptedAnswer":{"@type":"Answer","text":"魚の体長1cmにつき水1Lが目安です。体長3cmほどの小型魚なら、水量を3で割った数が上限の目安です。"}}
+]}
+</script>
+
+<div class="card related"><h2>ほかの計算ツール</h2><a href="../okaeshi/">内祝い・お返し金額計算</a><a href="../shussaniwai/">出産祝いの相場計算</a><a href="../koden/">香典の相場計算</a><a href="../otoshidama/">お年玉 相場計算</a><a href="../goshugi/">結婚式のご祝儀 相場計算</a><a href="../petfood/">犬・猫のフード量計算</a><a href="../kabegami/">壁紙（クロス）の必要量計算</a></div>
+</div>
+<footer>
+<p><a href="../about/">運営者情報</a><a href="../privacy/">プライバシーポリシー</a><a href="../contact/">お問い合わせ</a></p>
+<p>当サイトは楽天アフィリエイトを利用しています。</p>
+<p>© 生活計算（seikatsukeisan.com）</p>
+</footer>
+<script src="../assets/common.js"></script>
+<script src="../assets/suisou.js"></script>
+</body>
+</html>

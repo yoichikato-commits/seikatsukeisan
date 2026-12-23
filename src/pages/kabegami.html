@@ -1,0 +1,77 @@
+---
+path: kabegami/
+order: 50
+tool: yes
+pr: yes
+script: kabegami.js
+short: 壁紙（クロス）の必要量計算
+summary: 部屋の広さと天井の高さから、DIYで買う壁紙が何メートル必要かわかる
+title: 壁紙（クロス）の必要量計算ツール｜6畳なら何m？柄合わせ・天井・窓も考えて計算
+description: 部屋の広さ（畳数）や寸法、天井の高さを入れるだけで、DIYで貼り替えるのに必要な壁紙の長さ（m）を計算できる無料ツール。柄合わせ、天井、窓の分も考慮し、予備を含めた購入量がわかります。
+---
+<h1>壁紙（クロス）の必要量計算ツール</h1>
+<p class="lead">部屋の広さと天井の高さを入れると、DIYで貼り替えるときに必要な壁紙の長さがわかります。柄合わせや天井、窓の分も考えて、予備を含めた購入量を出します。</p>
+
+<div class="card">
+  <h2>必要な長さを計算する</h2>
+  <label for="walls">貼る範囲</label>
+  <select id="walls"><option value="all">部屋の壁すべて</option><option value="one">壁1面だけ（アクセントクロス）</option></select>
+  <div id="roomWrap">
+    <label for="room">部屋の広さ</label>
+    <select id="room"></select>
+    <div class="row">
+      <div><label for="w">部屋の幅（m）</label><input id="w" type="number" inputmode="decimal" step="0.1" min="0"></div>
+      <div><label for="d">部屋の奥行き（m）</label><input id="d" type="number" inputmode="decimal" step="0.1" min="0"></div>
+    </div>
+  </div>
+  <div id="oneWrap" style="display:none">
+    <label for="oneW">貼る壁の幅（m）</label><input id="oneW" type="number" inputmode="decimal" step="0.1" min="0" placeholder="例：3.6">
+  </div>
+  <div class="row">
+    <div><label for="h">天井の高さ（m）</label><input id="h" type="number" inputmode="decimal" step="0.01" min="0" value="2.4"></div>
+    <div><label for="roll">壁紙の幅</label><select id="roll"><option value="92" selected>92cm（国産の一般的な幅）</option><option value="53">53cm（輸入壁紙）</option><option value="50">50cm（はがせる壁紙など）</option></select></div>
+  </div>
+  <div class="row">
+    <div><label for="repeat">柄のリピート（cm）</label><input id="repeat" type="number" inputmode="decimal" step="1" min="0" value="0"></div>
+    <div><label class="check" style="margin-top:34px"><input id="ceiling" type="checkbox"> 天井も貼る</label></div>
+  </div>
+  <div class="row">
+    <div><label for="bigWin">掃き出し窓の数</label><input id="bigWin" type="number" inputmode="numeric" min="0" value="0"></div>
+    <div><label for="smallWin">腰高窓の数</label><input id="smallWin" type="number" inputmode="numeric" min="0" value="0"></div>
+  </div>
+  <p class="range" style="margin:6px 0 0">無地や細かい柄ならリピートは0のままでかまいません。柄物は商品ページの「リピート」「柄合わせ」の数字を入れてください。ドアや小さな窓は、切れ端で補えることが多いので差し引いていません。</p>
+  <button id="calc">必要な長さを計算</button>
+</div>
+
+<div class="card result" id="result">
+  <h2>買う壁紙の長さ</h2>
+  <div class="big" id="rMain"></div>
+  <div class="range" id="rRange"></div>
+  <dl>
+    <dt>壁の枚数</dt><dd id="rStrips"></dd>
+    <dt>壁の分</dt><dd id="rWall"></dd>
+    <dt>天井の分</dt><dd id="rCeil"></dd>
+    <dt>貼る面積</dt><dd id="rArea"></dd>
+  </dl>
+  <div class="note">壁紙は製造ロットによって色味が少し違うことがあるので、足りなくなってから買い足すより、最初に予備を含めてまとめて買うのがおすすめです。初めてなら、のりが付いている「生のり付き壁紙」が扱いやすいです。</div>
+  <a class="shop" id="rShop" href="#" target="_blank" rel="sponsored noopener">のり付き壁紙を楽天で探す<small>1m単位で買えるショップが多いです</small></a>
+  <a class="shop" id="rShop2" href="#" target="_blank" rel="sponsored noopener">壁紙を貼る道具セットを楽天で探す<small>ローラー・カッター・ヘラなどがそろいます</small></a>
+</div>
+
+<div class="card faq">
+  <h2>計算のしくみと貼り替えのコツ</h2>
+  <h3>どうやって計算している？</h3>
+  <p>部屋の壁の周囲の長さを壁紙の幅（92cm）で割って、縦に何枚貼るかを出します。1枚の長さは「天井の高さ＋上下の切りしろ10cm＋柄のリピート分」です。これに枚数をかけ、掃き出し窓・腰高窓の分を差し引き、最後に1割の予備を足しています。</p>
+  <h3>6畳の部屋なら何メートル必要？</h3>
+  <p>天井の高さが2.4mの6畳（約2.7m×3.6m）で、無地の壁紙を壁だけに貼る場合、14枚×2.5m＝約35mが必要で、予備を含めると約39mが目安です。天井も貼るなら、さらに約11m必要です。</p>
+  <h3>柄のリピートとは？</h3>
+  <p>同じ柄が繰り返される間隔のことです。隣の壁紙と柄をそろえるために、1枚ごとに最大でリピート1回分の長さを余分に使います。リピートが大きい柄ほど、必要な長さが増えます。</p>
+  <h3>今の壁紙の上から貼れる？</h3>
+  <p>ビニールクロスの場合は、表面の層をはがして裏紙を残し、その上から貼るのが一般的です。はがれや凹凸がひどい場合は、パテで下地を整えてから貼ると仕上がりがきれいになります。</p>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"6畳の部屋の壁紙は何メートル必要？","acceptedAnswer":{"@type":"Answer","text":"天井高2.4mの6畳で無地の壁紙を壁だけに貼る場合、約35mが必要で、予備を含めると約39mが目安です。天井も貼るならさらに約11m必要です。"}},
+{"@type":"Question","name":"壁紙の必要量はどう計算する？","acceptedAnswer":{"@type":"Answer","text":"壁の周囲の長さを壁紙の幅で割って枚数を出し、1枚の長さ（天井高＋切りしろ10cm＋柄リピート分）をかけ、1割の予備を足します。"}}
+]}
+</script>

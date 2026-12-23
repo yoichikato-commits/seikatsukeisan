@@ -1,0 +1,64 @@
+---
+path: koden/
+order: 15
+tool: yes
+pr: yes
+script: koden.js
+short: 香典の相場計算
+summary: 故人との関係と年代から香典の金額、表書き、香典袋の選び方がわかる
+title: 香典の相場計算ツール｜関係・年代別の金額と表書き・香典袋の選び方
+description: 故人との関係とあなたの年代、宗教を選ぶだけで、香典の相場と表書き、金額に合った香典袋がわかる無料ツール。連名で包む場合の目安も確認できます。
+---
+<h1>香典の相場計算ツール</h1>
+<p class="lead">故人との関係とあなたの年代、葬儀の宗教を選ぶと、包む金額の目安と表書き、金額に合った香典袋がわかります。急な知らせでも落ち着いて準備できるようにまとめています。</p>
+
+<div class="card">
+  <h2>香典の金額を調べる</h2>
+  <label for="rel">故人との関係</label>
+  <select id="rel"></select>
+  <div class="row">
+    <div><label for="age">あなたの年代</label>
+      <select id="age"><option value="0">20代</option><option value="1" selected>30代</option><option value="2">40代以上</option></select></div>
+    <div><label for="religion">葬儀の宗教</label><select id="religion"></select></div>
+  </div>
+  <label class="check"><input id="joint" type="checkbox"> 職場などで連名にする</label>
+  <label class="check"><input id="meal" type="checkbox"> 通夜ぶるまい・精進落としの食事をいただく</label>
+  <button id="calc">金額を調べる</button>
+</div>
+
+<div class="card result" id="result">
+  <h2>香典の目安</h2>
+  <div class="big" id="rMain"></div>
+  <div class="range" id="rRange"></div>
+  <dl>
+    <dt>表書き</dt><dd id="rOmote"></dd>
+    <dt>香典袋</dt><dd id="rEnv"></dd>
+    <dt>お札</dt><dd>新札は避ける（新札しかない場合は一度折り目をつける）。肖像画が袋の裏側・下向きになるように入れる</dd>
+    <dt>書き方</dt><dd>薄墨の筆ペンで、表書きの下にフルネームを書く</dd>
+  </dl>
+  <div class="note" id="rNote"></div>
+  <a class="shop" id="rShop" href="#" target="_blank" rel="sponsored noopener">この金額に合う香典袋を楽天で探す<small>薄墨の筆ペンがセットのものもあります</small></a>
+  <a class="shop" id="rShop2" href="#" target="_blank" rel="sponsored noopener">袱紗（ふくさ）を楽天で探す<small>慶事・弔事の両方に使える紫色が便利です</small></a>
+</div>
+
+<div class="card faq">
+  <h2>香典の相場とマナー</h2>
+  <h3>香典の相場はいくら？</h3>
+  <p>一般的な目安は、親で5〜10万円、兄弟姉妹で3〜5万円、祖父母で1〜5万円、おじ・おばで1〜3万円、友人や職場関係で5,000〜1万円です。年齢が上がるほど、また故人との関係が深いほど多くなります。</p>
+  <h3>避けたほうがよい金額は？</h3>
+  <p>「4」は死、「9」は苦を連想させるため、4,000円や9,000円、4万円は避けます。偶数も「割り切れる＝縁が切れる」として避けられてきましたが、2万円は近年気にしない人も増えています。</p>
+  <h3>御霊前と御仏前の違いは？</h3>
+  <p>仏教では、亡くなってから四十九日までは霊、それ以降は仏になると考えられているため、通夜・葬儀では「御霊前」、四十九日以降の法要では「御仏前」を使います。浄土真宗はすぐに仏になるとされるので、最初から「御仏前」です。迷ったら「御香典」が無難です。</p>
+  <h3>なぜ薄墨で書く？</h3>
+  <p>「悲しみの涙で墨が薄まった」「急な知らせで墨をする時間がなかった」という気持ちを表すためです。中袋の住所や金額は、読みやすさを優先して普通の黒いペンで書いてもかまいません。</p>
+  <h3>香典を渡すタイミングは？</h3>
+  <p>通夜か葬儀のどちらかで、受付で袱紗から取り出して渡します。両方に参列する場合は通夜で渡すのが一般的です。参列できない場合は、現金書留でお悔やみの手紙を添えて送ります。</p>
+  <p class="range">※金額は一般的な目安です。地域の慣習や親族の取り決めがある場合はそちらを優先してください。</p>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"香典の相場はいくら？","acceptedAnswer":{"@type":"Answer","text":"親で5〜10万円、兄弟姉妹で3〜5万円、祖父母で1〜5万円、おじ・おばで1〜3万円、友人や職場関係で5,000〜1万円が一般的な目安です。"}},
+{"@type":"Question","name":"御霊前と御仏前の違いは？","acceptedAnswer":{"@type":"Answer","text":"通夜・葬儀では御霊前、四十九日以降の法要では御仏前を使います。浄土真宗は最初から御仏前です。迷ったら御香典が無難です。"}},
+{"@type":"Question","name":"香典の表書きはなぜ薄墨で書く？","acceptedAnswer":{"@type":"Answer","text":"悲しみの涙で墨が薄まった、急な知らせで墨をする時間がなかったという気持ちを表すためです。"}}
+]}
+</script>
