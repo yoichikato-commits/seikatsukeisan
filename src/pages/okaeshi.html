@@ -1,0 +1,79 @@
+---
+path: okaeshi/
+order: 10
+tool: yes
+pr: yes
+script: okaeshi.js
+short: 内祝い・お返し金額計算
+summary: 出産・結婚・香典返しなどのお返しの目安額、のし、贈る時期がわかる
+title: 内祝い・お返し金額計算ツール｜出産・結婚・香典返しの相場とのしが一度にわかる
+description: いただいた金額を入れるだけで、出産内祝い・結婚内祝い・香典返し・快気祝いなどのお返しの目安額、のしの書き方、贈る時期がわかる無料ツール。複数人まとめて計算して一覧を保存できます。
+---
+<h1>内祝い・お返し金額計算ツール</h1>
+<p class="lead">いただいた金額と種類を選ぶだけで、お返しの目安額・のしの書き方・贈る時期がわかります。何人分でもリストにして保存できます（データはこの端末の中だけに保存されます）。</p>
+
+<div class="card">
+  <h2>お返しを計算する</h2>
+  <label for="type">お祝いの種類</label>
+  <select id="type"></select>
+  <div class="row">
+    <div>
+      <label for="amount">いただいた金額（品物は推定額）</label>
+      <input id="amount" type="number" inputmode="numeric" min="0" step="1000" placeholder="例：10000">
+    </div>
+    <div>
+      <label for="name">相手の名前（任意）</label>
+      <input id="name" type="text" placeholder="例：山田さん">
+    </div>
+  </div>
+  <label class="check"><input id="senior" type="checkbox"> 親・祖父母・目上の親戚からの高額なお祝い（お返しは控えめでよい）</label>
+  <label class="check" id="attendWrap"><input id="attend" type="checkbox"> 結婚式に出席してご祝儀をいただいた（引出物でお返し済み）</label>
+  <label class="check" id="sameDayWrap"><input id="sameDay" type="checkbox"> 葬儀当日に返礼品（当日返し）を渡した</label>
+  <button id="calc">お返しの目安を計算</button>
+</div>
+
+<div class="card result" id="result">
+  <h2 id="rTitle">お返しの目安</h2>
+  <div class="big" id="rMain"></div>
+  <div class="range" id="rRange"></div>
+  <dl>
+    <dt>のし</dt><dd id="rNoshi"></dd>
+    <dt>表書き</dt><dd id="rOmote"></dd>
+    <dt>名入れ</dt><dd id="rNaire"></dd>
+    <dt>贈る時期</dt><dd id="rWhen"></dd>
+  </dl>
+  <div class="note" id="rNote"></div>
+  <a class="shop" id="rShop" href="#" target="_blank" rel="sponsored noopener">この価格帯のギフトを楽天で探す<small id="rShopSub"></small></a>
+  <div class="btns"><button class="ghost" id="add">リストに追加</button></div>
+</div>
+
+
+<div class="card">
+  <h2>お返しリスト</h2>
+  <div id="list"></div>
+  <div class="btns">
+    <button class="ghost" id="csv">CSVで保存</button>
+    <button class="ghost" id="clear">リストを空にする</button>
+  </div>
+</div>
+
+<div class="card faq">
+  <h2>お返しの相場とマナー</h2>
+  <h3>お返しはいくらが目安？</h3>
+  <p>多くのお祝いで「半返し（いただいた額の半分）」が基本で、1/3〜1/2の範囲なら失礼にあたりません。親や祖父母、目上の親戚から高額（目安として5万円以上）をいただいた場合は、1/3〜1/4程度に抑えても問題ありません。相手に気を遣わせないための配慮です。</p>
+  <h3>出産内祝いはいつまでに贈る？</h3>
+  <p>生後1か月ごろ（お宮参りのころ）が目安です。のしは紅白の蝶結びで、表書きは「内祝」、名入れは赤ちゃんの名前にして読み仮名を添えるのが一般的です。</p>
+  <h3>結婚内祝いはどんなときに必要？</h3>
+  <p>結婚式に招待していない方や、式に出席できなかった方からお祝いをいただいたときに贈ります。式に出席してご祝儀をいただいた方には引出物がお返しになるため、基本的に不要です。のしは紅白の結び切り（10本）です。</p>
+  <h3>香典返しの時期と表書きは？</h3>
+  <p>四十九日（忌明け）の法要後、1か月以内に贈るのが一般的です。表書きは「志」が全国的に使え、関西では「満中陰志」も使われます。葬儀当日に返礼品を渡した場合でも、高額の香典をいただいた方には差額分を忌明け後に贈ります。</p>
+  <h3>避けたほうがよい金額・品物は？</h3>
+  <p>「4」「9」は死・苦を連想させるため、4,000円や9,000円ちょうどの品は避けるのが無難です。香典返しでは、消えてなくなる「消えもの」（お茶、海苔、洗剤、タオルなど）がよく選ばれます。</p>
+  <p class="range">※ここに示す相場は一般的な目安です。地域や家のしきたりがある場合はそちらを優先してください。</p>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"お返しはいくらが目安？","acceptedAnswer":{"@type":"Answer","text":"多くのお祝いで半返し（いただいた額の半分）が基本で、1/3〜1/2の範囲が目安です。目上の親戚からの高額なお祝いは1/3〜1/4でも問題ありません。"}},
+{"@type":"Question","name":"出産内祝いはいつまでに贈る？","acceptedAnswer":{"@type":"Answer","text":"生後1か月ごろ（お宮参りのころ）が目安です。のしは紅白の蝶結び、表書きは内祝です。"}},
+{"@type":"Question","name":"香典返しの時期と表書きは？","acceptedAnswer":{"@type":"Answer","text":"四十九日の法要後1か月以内が一般的で、表書きは志（関西では満中陰志も）を使います。"}}
+]}
+</script>

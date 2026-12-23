@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お年玉の相場計算ツール｜年齢別の金額と合計予算・必要な新札の枚数がわかる｜生活計算</title>
+<meta name="description" content="子どもの学年と関係を選ぶだけでお年玉の相場がわかる無料ツール。あげる相手をリストにすると合計予算と、用意する新札・ポチ袋の数まで計算できます。">
+<link rel="canonical" href="https://seikatsukeisan.com/otoshidama/">
+
+<meta property="og:title" content="お年玉の相場計算ツール｜年齢別の金額と合計予算・必要な新札の枚数がわかる｜生活計算">
+<meta property="og:description" content="子どもの学年と関係を選ぶだけでお年玉の相場がわかる無料ツール。あげる相手をリストにすると合計予算と、用意する新札・ポチ袋の数まで計算できます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://seikatsukeisan.com/otoshidama/">
+<meta property="og:site_name" content="生活計算">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site-header"><div class="in"><a class="logo" href="../">生活<span>計算</span></a><nav><a href="../">ツール一覧</a><a href="../about/">運営者情報</a></nav></div></header>
+<div class="wrap">
+<p class="pr">本ページはプロモーション（楽天アフィリエイト）を含みます</p><p class="crumb"><a href="../">生活計算</a> ＞ お年玉 相場計算</p>
+<h1>お年玉の相場計算ツール</h1>
+<p class="lead">学年と関係を選ぶと、お年玉の目安額がわかります。あげる相手をリストにすれば、合計の予算と用意する新札の枚数もまとめて計算できます。</p>
+
+<div class="card">
+  <h2>お年玉の目安を調べる</h2>
+  <div class="row">
+    <div><label for="age">子どもの学年</label><select id="age"></select></div>
+    <div><label for="rel">あなたとの関係</label><select id="rel"></select></div>
+  </div>
+  <label for="name">名前（任意）</label>
+  <input id="name" type="text" placeholder="例：たろう">
+  <button id="calc">目安を計算</button>
+</div>
+
+<div class="card result" id="result">
+  <h2>お年玉の目安</h2>
+  <div class="big" id="rMain"></div>
+  <div class="range" id="rRange"></div>
+  <div class="note">兄弟姉妹で差をつける場合は学年ごとに、同じ学年のいとこ同士は同じ金額にしておくと、もめごとになりにくいです。親同士で金額を事前にすり合わせておくのもおすすめです。</div>
+  <div class="btns" style="margin-top:12px"><button class="ghost" id="add">リストに追加</button></div>
+</div>
+
+<div class="card">
+  <h2>お年玉リスト</h2>
+  <div id="list"></div>
+  <p class="range" id="bills"></p>
+  <div class="btns"><button class="ghost" id="clear">リストを空にする</button></div>
+  <a class="shop" id="shop" href="#" target="_blank" rel="sponsored noopener">ポチ袋を楽天で探す<small>年末は売り切れやすいので早めの用意がおすすめ</small></a>
+</div>
+
+<div class="card faq">
+  <h2>お年玉の相場とマナー</h2>
+  <h3>年齢別の相場は？</h3>
+  <p>一般的な目安は、未就学児で500〜1,000円、小学校低学年で1,000〜3,000円、高学年で3,000〜5,000円、中学生で5,000円、高校生で5,000〜10,000円、大学生で10,000円ほどです。「学年×500円」や「年齢の半分×1,000円」を目安にする家庭もあります。</p>
+  <h3>友人の子どもにもあげる？</h3>
+  <p>親戚の子より少なめにするのが一般的です。お互いに子どもがいる場合は「あげた分だけ返ってくる」関係になるので、事前に金額をそろえておくと気を遣わずにすみます。</p>
+  <h3>お札の入れ方は？</h3>
+  <p>できるだけ新札を用意し、お札の表（肖像画のある面）を内側にして、左から右へ三つ折りにします。ポチ袋を開いたときに肖像画が正面に来る向きです。年末は銀行の両替機が混むので早めに準備しましょう。</p>
+  <h3>喪中のときは？</h3>
+  <p>お年玉は新年のお祝いなので、喪中の家の子どもや、自分が喪中のときは、無地の袋に「お小遣い」「文具代」などと書いて渡すのが一般的です。</p>
+  <h3>避けたほうがよい金額は？</h3>
+  <p>「4」「9」は死・苦を連想させるため、4,000円や9,000円は避けるのが無難です。</p>
+  <p class="range">※相場は一般的な目安です。家庭や地域の慣習がある場合はそちらを優先してください。</p>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"お年玉の年齢別の相場は？","acceptedAnswer":{"@type":"Answer","text":"未就学児で500〜1,000円、小学校低学年で1,000〜3,000円、高学年で3,000〜5,000円、中学生で5,000円、高校生で5,000〜10,000円、大学生で10,000円ほどが一般的な目安です。"}},
+{"@type":"Question","name":"お年玉のお札の入れ方は？","acceptedAnswer":{"@type":"Answer","text":"新札を用意し、お札の表を内側にして左から右へ三つ折りにして入れます。"}},
+{"@type":"Question","name":"喪中のときのお年玉は？","acceptedAnswer":{"@type":"Answer","text":"無地の袋に「お小遣い」「文具代」などと書いて渡すのが一般的です。"}}
+]}
+</script>
+
+<div class="card related"><h2>ほかの計算ツール</h2><a href="../okaeshi/">内祝い・お返し金額計算</a><a href="../goshugi/">結婚式のご祝儀 相場計算</a><a href="../petfood/">犬・猫のフード量計算</a></div>
+</div>
+<footer>
+<p><a href="../about/">運営者情報</a><a href="../privacy/">プライバシーポリシー</a><a href="../contact/">お問い合わせ</a></p>
+<p>当サイトは楽天アフィリエイトを利用しています。</p>
+<p>© 生活計算（seikatsukeisan.com）</p>
+</footer>
+<script src="../assets/common.js"></script>
+<script src="../assets/otoshidama.js"></script>
+</body>
+</html>

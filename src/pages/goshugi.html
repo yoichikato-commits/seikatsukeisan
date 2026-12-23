@@ -1,0 +1,59 @@
+---
+path: goshugi/
+order: 30
+tool: yes
+pr: yes
+script: goshugi.js
+short: 結婚式のご祝儀 相場計算
+summary: 関係・年代・出欠からご祝儀の金額と、ふさわしいご祝儀袋がわかる
+title: 結婚式のご祝儀 相場計算ツール｜関係・年代・夫婦出席・欠席時の金額と袋の選び方
+description: 新郎新婦との関係と自分の年代、出席の形を選ぶだけで、ご祝儀の相場と金額に合ったご祝儀袋、お札の入れ方がわかる無料ツールです。
+---
+<h1>結婚式のご祝儀 相場計算ツール</h1>
+<p class="lead">新郎新婦との関係とあなたの年代、出席のしかたを選ぶと、包む金額の目安と、金額に合ったご祝儀袋がわかります。</p>
+
+<div class="card">
+  <h2>ご祝儀の金額を調べる</h2>
+  <label for="rel">新郎新婦との関係</label>
+  <select id="rel"></select>
+  <div class="row">
+    <div><label for="age">あなたの年代</label>
+      <select id="age"><option value="0">20代</option><option value="1" selected>30代</option><option value="2">40代以上</option></select></div>
+    <div><label for="mode">出席のしかた</label>
+      <select id="mode"><option value="single">1人で出席</option><option value="couple">夫婦で出席</option><option value="absent">招待されたが欠席</option><option value="notinvited">招待されていない</option></select></div>
+  </div>
+  <button id="calc">金額を調べる</button>
+</div>
+
+<div class="card result" id="result">
+  <h2>包む金額の目安</h2>
+  <div class="big" id="rMain"></div>
+  <dl>
+    <dt>ご祝儀袋</dt><dd id="rEnv"></dd>
+    <dt>お札</dt><dd id="rBills"></dd>
+  </dl>
+  <div class="note" id="rNote"></div>
+  <a class="shop" id="rShop" href="#" target="_blank" rel="sponsored noopener">この金額に合うご祝儀袋を楽天で探す<small>新札の用意も忘れずに</small></a>
+</div>
+
+<div class="card faq">
+  <h2>ご祝儀の相場とマナー</h2>
+  <h3>友人の結婚式のご祝儀はいくら？</h3>
+  <p>友人や同僚の場合は3万円が最も一般的です。「割り切れない奇数」がよいとされ、2万円や4万円は避けられることが多いです。</p>
+  <h3>夫婦で出席するときは？</h3>
+  <p>3万円×2人の6万円ではなく、5万円にまとめるのが一般的です。親しい間柄なら7万円にすることもあります。</p>
+  <h3>兄弟姉妹や親戚の場合は？</h3>
+  <p>兄弟姉妹は5万円、30代以降や既婚の場合は10万円を包むこともあります。いとこは3万円、甥・姪は3〜10万円と幅があり、親族で金額をそろえることが多いので、親や他の親族に確認するのが安心です。</p>
+  <h3>欠席するときは？</h3>
+  <p>招待されて欠席する場合は1万円ほど、または同じくらいの品物を贈ります。直前の欠席で料理や引出物の手配が済んでいる場合は、出席時と同じ額を包むのがていねいです。</p>
+  <h3>ご祝儀袋とお札の入れ方は？</h3>
+  <p>水引は「結び切り」か「あわじ結び」を選びます（蝶結びは何度あってもよいお祝い用なので結婚には使いません）。袋は中身の金額に見合ったものを選び、お札は新札を肖像画が表・上になる向きでそろえて入れます。</p>
+  <p class="range">※金額は一般的な目安です。地域の慣習や親族の取り決めがある場合はそちらを優先してください。</p>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"友人の結婚式のご祝儀はいくら？","acceptedAnswer":{"@type":"Answer","text":"友人や同僚の場合は3万円が最も一般的です。"}},
+{"@type":"Question","name":"夫婦で結婚式に出席するときのご祝儀は？","acceptedAnswer":{"@type":"Answer","text":"5万円にまとめるのが一般的で、親しい間柄なら7万円にすることもあります。"}},
+{"@type":"Question","name":"結婚式を欠席するときのご祝儀は？","acceptedAnswer":{"@type":"Answer","text":"招待されて欠席する場合は1万円ほど、または同じくらいの品物を贈るのが目安です。"}}
+]}
+</script>

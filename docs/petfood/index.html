@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>犬・猫のフード量計算ツール｜体重とカロリーから1日のごはんの量（g）がわかる｜生活計算</title>
+<meta name="description" content="犬や猫の体重、年齢、避妊・去勢の有無と、フードのパッケージにあるカロリーを入れるだけで、1日と1回あたりのフードの量（グラム）、1か月に使う量を計算できる無料ツールです。">
+<link rel="canonical" href="https://seikatsukeisan.com/petfood/">
+
+<meta property="og:title" content="犬・猫のフード量計算ツール｜体重とカロリーから1日のごはんの量（g）がわかる｜生活計算">
+<meta property="og:description" content="犬や猫の体重、年齢、避妊・去勢の有無と、フードのパッケージにあるカロリーを入れるだけで、1日と1回あたりのフードの量（グラム）、1か月に使う量を計算できる無料ツールです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://seikatsukeisan.com/petfood/">
+<meta property="og:site_name" content="生活計算">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site-header"><div class="in"><a class="logo" href="../">生活<span>計算</span></a><nav><a href="../">ツール一覧</a><a href="../about/">運営者情報</a></nav></div></header>
+<div class="wrap">
+<p class="pr">本ページはプロモーション（楽天アフィリエイト）を含みます</p><p class="crumb"><a href="../">生活計算</a> ＞ 犬・猫のフード量計算</p>
+<h1>犬・猫のフード量計算ツール</h1>
+<p class="lead">体重と年齢、フードのカロリー（パッケージの「代謝エネルギー」）を入れると、1日に必要なカロリーと、あげるフードの量（グラム）がわかります。</p>
+
+<div class="card">
+  <h2>フードの量を計算する</h2>
+  <div class="row">
+    <div><label for="species">種類</label><select id="species"><option value="dog">犬</option><option value="cat">猫</option></select></div>
+    <div><label for="kg">体重（kg）</label><input id="kg" type="number" inputmode="decimal" min="0" step="0.1" placeholder="例：5.2"></div>
+  </div>
+  <label for="stage">年齢・状態</label>
+  <select id="stage"></select>
+  <div class="row">
+    <div><label for="kcal">フードのカロリー（kcal/100g）</label><input id="kcal" type="number" inputmode="decimal" min="0" step="1" value="370"></div>
+    <div><label for="meals">1日の回数</label><select id="meals"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+  </div>
+  <p class="range" style="margin:6px 0 0">カロリーはフードの袋の裏に「代謝エネルギー ○○kcal/100g」と書かれています。ドライフードはおおむね340〜400kcal/100gです。</p>
+  <button id="calc">量を計算</button>
+</div>
+
+<div class="card result" id="result">
+  <h2>1日のフードの量</h2>
+  <div class="big" id="rMain"></div>
+  <div class="range" id="rRange"></div>
+  <dl>
+    <dt>1日のカロリー</dt><dd id="rKcal"></dd>
+    <dt>1か月の量</dt><dd id="rMonth"></dd>
+  </dl>
+  <div class="note">これは一般的な計算式による目安です。同じ体重でも体質や運動量で必要な量は変わるので、2〜4週間ごとに体重と体型（あばら骨にさわれるか）を見て、10%ずつ調整してください。病気の治療中や療法食を食べている場合は、獣医師の指示を優先してください。</div>
+  <a class="shop" id="rShop" href="#" target="_blank" rel="sponsored noopener">フードを楽天で探す<small id="rShopSub"></small></a>
+</div>
+
+<div class="card faq">
+  <h2>計算のしくみ</h2>
+  <h3>どうやって計算している？</h3>
+  <p>まず、体を休めているときに必要なカロリー（安静時エネルギー要求量：RER）を「70 × 体重kgの0.75乗」で求めます。これに年齢や避妊・去勢の有無で決まる係数（成犬の避妊・去勢済みなら1.6、成猫なら1.2など）をかけたものが、1日に必要なカロリーです。最後に、フード100gあたりのカロリーで割って、グラム数にしています。</p>
+  <h3>パッケージの給与量と違うのはなぜ？</h3>
+  <p>フードの袋に書かれた給与量は、幅広い犬や猫に当てはまるよう、多めに書かれていることがあります。どちらも目安なので、体重の変化を見ながら調整するのがいちばん確実です。</p>
+  <h3>おやつをあげるときは？</h3>
+  <p>おやつは1日のカロリーの10%以内にして、そのぶんフードを減らすのが一般的な目安です。</p>
+  <h3>フードを切り替えるときは？</h3>
+  <p>急に変えるとお腹をこわすことがあるので、1週間ほどかけて新しいフードの割合を少しずつ増やします。カロリーが違うフードに変えるときは、このツールで量を計算し直してください。</p>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"犬や猫のフードの量はどう計算する？","acceptedAnswer":{"@type":"Answer","text":"70×体重kgの0.75乗で安静時のカロリーを求め、年齢や避妊・去勢の有無で決まる係数をかけて1日のカロリーを出し、フード100gあたりのカロリーで割ってグラム数にします。"}},
+{"@type":"Question","name":"おやつはどれくらいまでならよい？","acceptedAnswer":{"@type":"Answer","text":"1日のカロリーの10%以内にして、そのぶんフードを減らすのが一般的な目安です。"}}
+]}
+</script>
+
+<div class="card related"><h2>ほかの計算ツール</h2><a href="../okaeshi/">内祝い・お返し金額計算</a><a href="../otoshidama/">お年玉 相場計算</a><a href="../goshugi/">結婚式のご祝儀 相場計算</a></div>
+</div>
+<footer>
+<p><a href="../about/">運営者情報</a><a href="../privacy/">プライバシーポリシー</a><a href="../contact/">お問い合わせ</a></p>
+<p>当サイトは楽天アフィリエイトを利用しています。</p>
+<p>© 生活計算（seikatsukeisan.com）</p>
+</footer>
+<script src="../assets/common.js"></script>
+<script src="../assets/petfood.js"></script>
+</body>
+</html>
