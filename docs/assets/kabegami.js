@@ -64,7 +64,7 @@ if (typeof document !== "undefined") (function(){
     $("rShop").href = rakutenSearchUrl("壁紙 のり付き " + r.buy + "m");
     $("rShop2").href = rakutenSearchUrl("壁紙 道具セット");
     $("result").style.display = "block";
-    $("result").scrollIntoView({behavior:"smooth", block:"start"});
+    if (!window.__init) $("result").scrollIntoView({behavior:"smooth", block:"start"});
   });
 })();
 if (typeof module !== "undefined") module.exports = {kbCalc:kbCalc};

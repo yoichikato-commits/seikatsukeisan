@@ -3,6 +3,8 @@
 使い方: python3 src/build.py   （リポジトリのルートで実行）
 """
 import html, json, os, re, shutil, sys, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from icons import ICONS, LOGO_MARK, FAVICON, HERO
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src")
@@ -30,27 +32,60 @@ def parse(path):
     return meta
 
 
+CATS = [("ceremony", "お祝い・冠婚葬祭のお金", "お返しやご祝儀、香典など、迷いやすい金額の目安"),
+        ("home", "暮らし・DIY", "部屋づくりや買い物の量をまとめて計算"),
+        ("pet", "ペット・生きもの", "ごはんの量や水槽の準備に")]
+
+
+def tool_card(x, rel):
+    return (f'<a class="tool" href="{rel}{x["path"]}">{ICONS.get(x.get("icon", ""), "")}'
+            f'<div><b>{html.escape(x["short"])}</b><span>{html.escape(x["summary"])}</span></div></a>')
+
+
 def page(meta, pages):
     p = meta["path"]  # "" (top) or "okaeshi/"
     depth = p.count("/")
     rel = "../" * depth
     url = DOMAIN + "/" + p
     title = meta["title"] if p == "" else meta["title"] + "｜" + SITE_NAME
-    pr = '<p class="pr">本ページはプロモーション（楽天アフィリエイト）を含みます</p>' if meta.get("pr") == "yes" else ""
-    crumb = "" if p == "" else f'<p class="crumb"><a href="{rel}">{SITE_NAME}</a> ＞ {html.escape(meta.get("short", meta["title"]))}</p>'
-    related = ""
-    if meta.get("tool") == "yes":
-        others = [x for x in pages if x.get("tool") == "yes" and x["path"] != p]
-        links = "".join(f'<a href="{rel}{x["path"]}">{html.escape(x["short"])}</a>' for x in others)
-        related = f'<div class="card related"><h2>ほかの計算ツール</h2>{links}</div>'
+    tools = [x for x in pages if x.get("tool") == "yes"]
     body = meta["body"].replace("{{REL}}", rel)
     body = body.replace("{{CONTACT_EMAIL}}", html.escape(CONTACT_EMAIL.replace("@", " ＠ ")) + "（＠を半角の@に変えて送信してください）" if CONTACT_EMAIL else "（準備中）")
+    # 楽天ボタンの文言を1つにまとめる（左にR、右に矢印）
+    body = re.sub(r'(<a class="shop"[^>]*>)(.*?)</a>', lambda m: m.group(1) + '<span class="t">' + m.group(2) + '</span></a>', body, flags=re.S)
+    head = ""
+    if p != "":
+        h1 = re.search(r"<h1>(.*?)</h1>\s*", body, re.S)
+        lead = re.search(r'<p class="lead">(.*?)</p>\s*', body, re.S)
+        if h1 and meta.get("tool") == "yes":
+            body = body.replace(h1.group(0), "", 1)
+            if lead:
+                body = body.replace(lead.group(0), "", 1)
+            crumb = f'<p class="crumb"><a href="{rel}">{SITE_NAME}</a> ＞ {html.escape(meta.get("short", meta["title"]))}</p>'
+            head = (f'<div class="tool-head"><div class="in">{ICONS.get(meta.get("icon", ""), "")}<div>{crumb}'
+                    f'<h1>{h1.group(1)}</h1>' + (f'<p class="lead">{lead.group(1)}</p>' if lead else "") + '</div></div></div>')
+    if "{{HERO}}" in body:
+        body = body.replace("{{HERO}}", HERO)
     if "{{TOOL_LIST}}" in body:
-        items = "".join(
-            f'<a class="tool" href="{x["path"]}"><b>{html.escape(x["short"])}</b><span>{html.escape(x["summary"])}</span></a>'
-            for x in pages if x.get("tool") == "yes")
-        body = body.replace("{{TOOL_LIST}}", f'<div class="tools">{items}</div>')
+        secs = ""
+        for key, name, desc in CATS:
+            items = "".join(tool_card(x, rel) for x in tools if x.get("cat") == key)
+            if items:
+                secs += f'<section class="sec" id="{key}"><h2>{name}</h2><p>{desc}</p><div class="tools">{items}</div></section>'
+        body = body.replace("{{TOOL_LIST}}", secs)
+    related = ""
+    if meta.get("tool") == "yes":
+        same = [x for x in tools if x["path"] != p and x.get("cat") == meta.get("cat")]
+        other = [x for x in tools if x["path"] != p and x.get("cat") != meta.get("cat")]
+        items = "".join(tool_card(x, rel) for x in (same + other)[:6])
+        related = f'<section class="related"><h2>あわせて使いたい計算ツール</h2><div class="tools">{items}</div></section>'
+    pr = '<p class="prline">本ページはプロモーション（楽天アフィリエイト）を含みます</p>' if meta.get("pr") == "yes" else ""
     robots = '<meta name="robots" content="noindex">' if meta.get("noindex") == "yes" else ""
+    foot_tools = "".join(f'<a href="{rel}{x["path"]}">{html.escape(x["short"])}</a>' for x in tools)
+    main_open = "" if p == "" else '<div class="wrap">'
+    main_close = "" if p == "" else "</div>"
+    if p == "":
+        body = body.replace("<!--WRAP-->", '<div class="wrap">').replace("<!--/WRAP-->", "</div>")
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -65,20 +100,28 @@ def page(meta, pages):
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="{SITE_NAME}">
+<meta name="theme-color" content="#2346b0">
+<link rel="icon" href="{rel}favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
 <link rel="stylesheet" href="{rel}assets/style.css">
 {ADSENSE_HEAD}
 </head>
 <body>
-<header class="site-header"><div class="in"><a class="logo" href="{rel}">生活<span>計算</span></a><nav><a href="{rel}">ツール一覧</a><a href="{rel}about/">運営者情報</a></nav></div></header>
-<div class="wrap">
-{pr}{crumb}
+<header class="site-header"><div class="in"><a class="logo" href="{rel}">{LOGO_MARK}<span><b>生活計算</b><small>暮らしの「いくら？」がすぐわかる</small></span></a>
+<nav><a href="{rel}#ceremony">お祝い・冠婚葬祭</a><a class="opt" href="{rel}#home">暮らし</a><a class="opt" href="{rel}#pet">ペット</a></nav></div></header>
+{pr}{head}
+{main_open}
 {body}
 {related}
+{main_close}
+<footer><div class="in">
+<div><a class="logo" href="{rel}">{LOGO_MARK}<span><b>生活計算</b><small>seikatsukeisan.com</small></span></a>
+<p>暮らしの中で迷いやすい金額や量を、すぐに計算できる無料ツール集です。</p></div>
+<div><h3>計算ツール</h3>{foot_tools}</div>
+<div><h3>サイトについて</h3><a href="{rel}about/">運営者情報</a><a href="{rel}privacy/">プライバシーポリシー</a><a href="{rel}contact/">お問い合わせ</a></div>
 </div>
-<footer>
-<p><a href="{rel}about/">運営者情報</a><a href="{rel}privacy/">プライバシーポリシー</a><a href="{rel}contact/">お問い合わせ</a></p>
-<p>当サイトは楽天アフィリエイトを利用しています。</p>
-<p>© {SITE_NAME}（seikatsukeisan.com）</p>
+<p class="copy">当サイトは楽天アフィリエイトを利用しています。© {SITE_NAME}</p>
 </footer>
 <script src="{rel}assets/common.js"></script>
 {meta.get('script_tag', '')}
@@ -103,6 +146,8 @@ def main():
     open(os.path.join(OUT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
     open(os.path.join(OUT, "CNAME"), "w").write("seikatsukeisan.com\n")
+    open(os.path.join(OUT, "favicon.svg"), "w").write(FAVICON)
+    open(os.path.join(OUT, ".nojekyll"), "w").write("")
     print("built", len(pages), "pages ->", OUT)
 
 

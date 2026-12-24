@@ -47,7 +47,7 @@ if (typeof document !== "undefined") (function(){
     $("rNote").textContent = r.notes.join(" ") || "金額に迷ったら、同じ式に出る友人や家族と金額をそろえておくと安心です。";
     $("rShop").href = rakutenSearchUrl(r.amount >= 50000 ? "ご祝儀袋 高額" : "ご祝儀袋");
     $("result").style.display = "block";
-    $("result").scrollIntoView({behavior:"smooth", block:"start"});
+    if (!window.__init) $("result").scrollIntoView({behavior:"smooth", block:"start"});
   });
 })();
 if (typeof module !== "undefined") module.exports = {gsCalc:gsCalc};

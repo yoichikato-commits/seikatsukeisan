@@ -12,16 +12,19 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://seikatsukeisan.com/okaeshi/">
 <meta property="og:site_name" content="生活計算">
+<meta name="theme-color" content="#2346b0">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
 <link rel="stylesheet" href="../assets/style.css">
 
 </head>
 <body>
-<header class="site-header"><div class="in"><a class="logo" href="../">生活<span>計算</span></a><nav><a href="../">ツール一覧</a><a href="../about/">運営者情報</a></nav></div></header>
+<header class="site-header"><div class="in"><a class="logo" href="../"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="var(--blue)"/><rect x="9" y="13" width="22" height="4.5" rx="2.25" fill="#fff"/><rect x="9" y="22.5" width="22" height="4.5" rx="2.25" fill="var(--yellow)"/></svg><span><b>生活計算</b><small>暮らしの「いくら？」がすぐわかる</small></span></a>
+<nav><a href="../#ceremony">お祝い・冠婚葬祭</a><a class="opt" href="../#home">暮らし</a><a class="opt" href="../#pet">ペット</a></nav></div></header>
+<p class="prline">本ページはプロモーション（楽天アフィリエイト）を含みます</p><div class="tool-head"><div class="in"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="20" width="32" height="22" rx="2" fill="var(--blue)"/><rect x="6" y="14" width="36" height="8" rx="2" fill="var(--ink)"/><rect x="21" y="14" width="6" height="28" fill="var(--yellow)"/><path d="M24 14c-3-7-11-8-11-3 0 3 6 3 11 3zM24 14c3-7 11-8 11-3 0 3-6 3-11 3z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="1.5"/></svg><div><p class="crumb"><a href="../">生活計算</a> ＞ 内祝い・お返し金額計算</p><h1>内祝い・お返し金額計算ツール</h1><p class="lead">いただいた金額と種類を選ぶだけで、お返しの目安額・のしの書き方・贈る時期がわかります。何人分でもリストにして保存できます（データはこの端末の中だけに保存されます）。</p></div></div></div>
 <div class="wrap">
-<p class="pr">本ページはプロモーション（楽天アフィリエイト）を含みます</p><p class="crumb"><a href="../">生活計算</a> ＞ 内祝い・お返し金額計算</p>
-<h1>内祝い・お返し金額計算ツール</h1>
-<p class="lead">いただいた金額と種類を選ぶだけで、お返しの目安額・のしの書き方・贈る時期がわかります。何人分でもリストにして保存できます（データはこの端末の中だけに保存されます）。</p>
-
+<div class="cols">
 <div class="card">
   <h2>お返しを計算する</h2>
   <label for="type">お祝いの種類</label>
@@ -29,7 +32,7 @@
   <div class="row">
     <div>
       <label for="amount">いただいた金額（品物は推定額）</label>
-      <input id="amount" type="number" inputmode="numeric" min="0" step="1000" placeholder="例：10000">
+      <input id="amount" type="number" inputmode="numeric" min="0" step="1000" value="10000">
     </div>
     <div>
       <label for="name">相手の名前（任意）</label>
@@ -53,10 +56,12 @@
     <dt>贈る時期</dt><dd id="rWhen"></dd>
   </dl>
   <div class="note" id="rNote"></div>
-  <a class="shop" id="rShop" href="#" target="_blank" rel="sponsored noopener">この価格帯のギフトを楽天で探す<small id="rShopSub"></small></a>
+  <a class="shop" id="rShop" href="#" target="_blank" rel="sponsored noopener"><span class="t">この価格帯のギフトを楽天で探す<small id="rShopSub"></small></span></a>
   <div class="btns"><button class="ghost" id="add">リストに追加</button></div>
 </div>
 
+
+</div>
 
 <div class="card">
   <h2>お返しリスト</h2>
@@ -88,12 +93,15 @@
 ]}
 </script>
 
-<div class="card related"><h2>ほかの計算ツール</h2><a href="../shussaniwai/">出産祝いの相場計算</a><a href="../koden/">香典の相場計算</a><a href="../otoshidama/">お年玉 相場計算</a><a href="../goshugi/">結婚式のご祝儀 相場計算</a><a href="../petfood/">犬・猫のフード量計算</a><a href="../kabegami/">壁紙（クロス）の必要量計算</a><a href="../suisou/">水槽の水量・底砂計算</a></div>
+<section class="related"><h2>あわせて使いたい計算ツール</h2><div class="tools"><a class="tool" href="../shussaniwai/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="19" y="4" width="10" height="6" rx="3" fill="var(--yellow)"/><rect x="16" y="10" width="16" height="5" rx="1.5" fill="var(--ink)"/><rect x="14" y="15" width="20" height="29" rx="6" fill="var(--sky)" stroke="var(--blue)" stroke-width="2.5"/><rect x="16.5" y="27" width="15" height="14.5" rx="4" fill="var(--blue)"/><path d="M20 21h5M20 25h5" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"/></svg><div><b>出産祝いの相場計算</b><span>関係ごとの出産祝いの金額と、贈る時期・のし・その価格帯のギフトがわかる</span></div></a><a class="tool" href="../koden/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="1.5" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/><rect x="12" y="22" width="24" height="4" fill="var(--ink)"/><rect x="12" y="26" width="24" height="3" fill="#9aa0aa"/><path d="M24 9v9M24 33v6" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg><div><b>香典の相場計算</b><span>故人との関係と年代から香典の金額、表書き、香典袋の選び方がわかる</span></div></a><a class="tool" href="../otoshidama/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 10h24v32a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 10l12 10 12-10" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="32" r="6" fill="var(--blue)"/><path d="M21 32h6M24 29v6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><div><b>お年玉の相場計算</b><span>年齢・関係ごとのお年玉の目安と、全員分の合計・必要なお札の枚数がわかる</span></div></a><a class="tool" href="../goshugi/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="1.5" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/><rect x="12" y="22" width="24" height="5" fill="var(--blue)"/><path d="M18 24.5c0-6 12-6 12 0s-12 6-12 0z" fill="none" stroke="var(--yellow)" stroke-width="3"/><path d="M20 34l-3 8M28 34l3 8" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round"/></svg><div><b>結婚式のご祝儀の相場計算</b><span>関係・年代・出欠からご祝儀の金額と、ふさわしいご祝儀袋がわかる</span></div></a><a class="tool" href="../petfood/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="22" r="3.2" fill="var(--ink)"/><circle cx="24" cy="19" r="3.2" fill="var(--ink)"/><circle cx="31" cy="22" r="3.2" fill="var(--ink)"/><circle cx="21" cy="25" r="3" fill="var(--ink)"/><circle cx="27" cy="25" r="3" fill="var(--ink)"/><path d="M6 26h36l-4 14a3 3 0 0 1-3 2H13a3 3 0 0 1-3-2z" fill="var(--blue)"/><path d="M6 26h36" stroke="var(--yellow)" stroke-width="4" stroke-linecap="round"/></svg><div><b>犬・猫のフード量計算</b><span>体重・年齢とフードのカロリーから、1日・1回のごはんの量と1か月の消費量がわかる</span></div></a><a class="tool" href="../kabegami/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="20" y="8" width="20" height="34" fill="var(--sky)" stroke="var(--blue)" stroke-width="2"/><path d="M24 14l4 4 4-4 4 4M24 24l4 4 4-4 4 4M24 34l4 4 4-4 4 4" fill="none" stroke="var(--blue)" stroke-width="2"/><rect x="6" y="4" width="16" height="12" rx="6" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="14" cy="10" r="2.5" fill="var(--ink)"/><path d="M14 16v28" stroke="var(--ink)" stroke-width="2.5"/></svg><div><b>壁紙（クロス）の必要量計算</b><span>部屋の広さと天井の高さから、DIYで買う壁紙が何メートル必要かわかる</span></div></a></div></section>
 </div>
-<footer>
-<p><a href="../about/">運営者情報</a><a href="../privacy/">プライバシーポリシー</a><a href="../contact/">お問い合わせ</a></p>
-<p>当サイトは楽天アフィリエイトを利用しています。</p>
-<p>© 生活計算（seikatsukeisan.com）</p>
+<footer><div class="in">
+<div><a class="logo" href="../"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="var(--blue)"/><rect x="9" y="13" width="22" height="4.5" rx="2.25" fill="#fff"/><rect x="9" y="22.5" width="22" height="4.5" rx="2.25" fill="var(--yellow)"/></svg><span><b>生活計算</b><small>seikatsukeisan.com</small></span></a>
+<p>暮らしの中で迷いやすい金額や量を、すぐに計算できる無料ツール集です。</p></div>
+<div><h3>計算ツール</h3><a href="../okaeshi/">内祝い・お返し金額計算</a><a href="../shussaniwai/">出産祝いの相場計算</a><a href="../koden/">香典の相場計算</a><a href="../otoshidama/">お年玉の相場計算</a><a href="../goshugi/">結婚式のご祝儀の相場計算</a><a href="../petfood/">犬・猫のフード量計算</a><a href="../kabegami/">壁紙（クロス）の必要量計算</a><a href="../suisou/">水槽の水量・底砂計算</a></div>
+<div><h3>サイトについて</h3><a href="../about/">運営者情報</a><a href="../privacy/">プライバシーポリシー</a><a href="../contact/">お問い合わせ</a></div>
+</div>
+<p class="copy">当サイトは楽天アフィリエイトを利用しています。© 生活計算</p>
 </footer>
 <script src="../assets/common.js"></script>
 <script src="../assets/okaeshi.js"></script>

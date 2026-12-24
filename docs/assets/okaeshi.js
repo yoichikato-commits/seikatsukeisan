@@ -73,14 +73,14 @@ if (typeof document !== "undefined") (function(){
     else {
       $("rMain").textContent = "約 " + yen(r.target);
       $("rRange").textContent = "目安の範囲：" + yen(r.min) + "〜" + yen(r.max) + "（いただいた " + yen(amount) + " に対して）";
-      $("rShop").style.display="block";
+      $("rShop").style.display="";
       $("rShop").href = shopUrl(k, r.min, r.max);
       $("rShopSub").textContent = t.keyword + "・" + yen(r.min) + "〜" + yen(r.max);
     }
     $("rNoshi").textContent = t.noshi; $("rOmote").textContent = t.omote; $("rNaire").textContent = t.naire; $("rWhen").textContent = t.when;
     $("rNote").textContent = r.notes.join(" ");
     $("result").style.display = "block";
-    $("result").scrollIntoView({behavior:"smooth", block:"start"});
+    if (!window.__init) $("result").scrollIntoView({behavior:"smooth", block:"start"});
   });
 
   function render(){

@@ -2,6 +2,8 @@
 path: okaeshi/
 order: 10
 tool: yes
+cat: ceremony
+icon: okaeshi
 pr: yes
 script: okaeshi.js
 short: 内祝い・お返し金額計算
@@ -12,6 +14,7 @@ description: いただいた金額を入れるだけで、出産内祝い・結�
 <h1>内祝い・お返し金額計算ツール</h1>
 <p class="lead">いただいた金額と種類を選ぶだけで、お返しの目安額・のしの書き方・贈る時期がわかります。何人分でもリストにして保存できます（データはこの端末の中だけに保存されます）。</p>
 
+<div class="cols">
 <div class="card">
   <h2>お返しを計算する</h2>
   <label for="type">お祝いの種類</label>
@@ -19,7 +22,7 @@ description: いただいた金額を入れるだけで、出産内祝い・結�
   <div class="row">
     <div>
       <label for="amount">いただいた金額（品物は推定額）</label>
-      <input id="amount" type="number" inputmode="numeric" min="0" step="1000" placeholder="例：10000">
+      <input id="amount" type="number" inputmode="numeric" min="0" step="1000" value="10000">
     </div>
     <div>
       <label for="name">相手の名前（任意）</label>
@@ -47,6 +50,8 @@ description: いただいた金額を入れるだけで、出産内祝い・結�
   <div class="btns"><button class="ghost" id="add">リストに追加</button></div>
 </div>
 
+
+</div>
 
 <div class="card">
   <h2>お返しリスト</h2>

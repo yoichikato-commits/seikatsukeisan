@@ -33,7 +33,7 @@ if (typeof document !== "undefined") (function(){
     $("rShop").href = rakutenSearchUrl("出産祝い ギフト", Math.round(r.target*0.8), Math.round(r.target*1.2));
     $("rShopSub").textContent = yen(Math.round(r.target*0.8)) + "〜" + yen(Math.round(r.target*1.2)) + " の出産祝いギフト";
     $("result").style.display = "block";
-    $("result").scrollIntoView({behavior:"smooth", block:"start"});
+    if (!window.__init) $("result").scrollIntoView({behavior:"smooth", block:"start"});
   });
 })();
 if (typeof module !== "undefined") module.exports = {siCalc:siCalc};

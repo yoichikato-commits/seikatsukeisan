@@ -37,6 +37,7 @@ function kdCalc(relKey, ageIdx, opts){
 if (typeof document !== "undefined") (function(){
   var $ = function(id){ return document.getElementById(id); };
   Object.keys(KD_REL).forEach(function(k){ var o=document.createElement("option"); o.value=k; o.textContent=KD_REL[k].label; $("rel").appendChild(o); });
+  $("rel").value = "friend";
   Object.keys(KD_RELIGION).forEach(function(k){ var o=document.createElement("option"); o.value=k; o.textContent=KD_RELIGION[k].label; $("religion").appendChild(o); });
   $("calc").addEventListener("click", function(){
     var r = kdCalc($("rel").value, +$("age").value, {joint:$("joint").checked, meal:$("meal").checked});
@@ -49,7 +50,7 @@ if (typeof document !== "undefined") (function(){
     $("rShop").href = rakutenSearchUrl(r.target >= 30000 ? "香典袋 双銀" : "香典袋");
     $("rShop2").href = rakutenSearchUrl("袱紗 慶弔両用");
     $("result").style.display = "block";
-    $("result").scrollIntoView({behavior:"smooth", block:"start"});
+    if (!window.__init) $("result").scrollIntoView({behavior:"smooth", block:"start"});
   });
 })();
 if (typeof module !== "undefined") module.exports = {kdCalc:kdCalc};

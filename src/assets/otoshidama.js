@@ -51,7 +51,7 @@ if (typeof document !== "undefined") (function(){
     $("rMain").textContent = "約 " + yen(r.target);
     $("rRange").textContent = r.min === r.max ? "多くの家庭で " + yen(r.min) + " 前後です" : "目安の範囲：" + yen(r.min) + "〜" + yen(r.max);
     $("result").style.display = "block";
-    $("result").scrollIntoView({behavior:"smooth", block:"start"});
+    if (!window.__init) $("result").scrollIntoView({behavior:"smooth", block:"start"});
   });
   function render(){
     var a = loadList(KEY), el = $("list");

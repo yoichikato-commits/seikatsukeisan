@@ -50,7 +50,7 @@ if (typeof document !== "undefined") (function(){
     $("rShop").href = rakutenSearchUrl(sp === "dog" ? "ドッグフード" : "キャットフード");
     $("rShopSub").textContent = "1か月で約" + r.monthKg + "kg使う計算です。大袋のほうが割安なことが多いです";
     $("result").style.display = "block";
-    $("result").scrollIntoView({behavior:"smooth", block:"start"});
+    if (!window.__init) $("result").scrollIntoView({behavior:"smooth", block:"start"});
   });
 })();
 if (typeof module !== "undefined") module.exports = {pfCalc:pfCalc};

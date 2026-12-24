@@ -2,6 +2,8 @@
 path: petfood/
 order: 40
 tool: yes
+cat: pet
+icon: petfood
 pr: yes
 script: petfood.js
 short: 犬・猫のフード量計算
@@ -12,11 +14,12 @@ description: 犬や猫の体重、年齢、避妊・去勢の有無と、フー�
 <h1>犬・猫のフード量計算ツール</h1>
 <p class="lead">体重と年齢、フードのカロリー（パッケージの「代謝エネルギー」）を入れると、1日に必要なカロリーと、あげるフードの量（グラム）がわかります。</p>
 
+<div class="cols">
 <div class="card">
   <h2>フードの量を計算する</h2>
   <div class="row">
     <div><label for="species">種類</label><select id="species"><option value="dog">犬</option><option value="cat">猫</option></select></div>
-    <div><label for="kg">体重（kg）</label><input id="kg" type="number" inputmode="decimal" min="0" step="0.1" placeholder="例：5.2"></div>
+    <div><label for="kg">体重（kg）</label><input id="kg" type="number" inputmode="decimal" min="0" step="0.1" value="5"></div>
   </div>
   <label for="stage">年齢・状態</label>
   <select id="stage"></select>
@@ -38,6 +41,8 @@ description: 犬や猫の体重、年齢、避妊・去勢の有無と、フー�
   </dl>
   <div class="note">これは一般的な計算式による目安です。同じ体重でも体質や運動量で必要な量は変わるので、2〜4週間ごとに体重と体型（あばら骨にさわれるか）を見て、10%ずつ調整してください。病気の治療中や療法食を食べている場合は、獣医師の指示を優先してください。</div>
   <a class="shop" id="rShop" href="#" target="_blank" rel="sponsored noopener">フードを楽天で探す<small id="rShopSub"></small></a>
+</div>
+
 </div>
 
 <div class="card faq">

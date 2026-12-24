@@ -28,3 +28,17 @@ function downloadCsv(filename, rows){
 }
 
 if (typeof module !== "undefined") module.exports = {yen:yen, round100:round100, rakutenSearchUrl:rakutenSearchUrl, escapeHtml:escapeHtml};
+
+// ページを開いたときに、初期値で一度計算して結果を見せておく（スクロールはしない）
+if (typeof document !== "undefined") window.addEventListener("DOMContentLoaded", function(){
+  var b = document.getElementById("calc");
+  if (!b) return;
+  window.__init = true;
+  try { b.click(); } finally { window.__init = false; }
+  // 入力を変えたら自動で計算し直す（スクロールはしない）
+  var form = b.closest(".card");
+  if (form) form.addEventListener("change", function(){
+    window.__init = true;
+    try { b.click(); } finally { window.__init = false; }
+  });
+});

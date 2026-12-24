@@ -52,7 +52,7 @@ if (typeof document !== "undefined") (function(){
     $("rShop").href = rakutenSearchUrl(o.subType === "soil" ? "ソイル 水草 " + Math.ceil(r.subL) + "L" : "大磯砂 " + Math.ceil(r.subKg) + "kg");
     $("rShop2").href = rakutenSearchUrl("水槽 ヒーター " + r.heater + "W");
     $("result").style.display = "block";
-    $("result").scrollIntoView({behavior:"smooth", block:"start"});
+    if (!window.__init) $("result").scrollIntoView({behavior:"smooth", block:"start"});
   });
 })();
 if (typeof module !== "undefined") module.exports = {ssCalc:ssCalc};
