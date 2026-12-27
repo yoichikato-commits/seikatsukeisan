@@ -147,6 +147,8 @@ def main():
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
     open(os.path.join(OUT, "CNAME"), "w").write("seikatsukeisan.com\n")
     open(os.path.join(OUT, "favicon.svg"), "w").write(FAVICON)
+    # Google Search Console の所有権確認ファイル（消さないこと）
+    open(os.path.join(OUT, "google27a73de6ef0da83b.html"), "w").write("google-site-verification: google27a73de6ef0da83b.html")
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
     print("built", len(pages), "pages ->", OUT)
 
