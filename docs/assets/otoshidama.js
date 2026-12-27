@@ -1,11 +1,12 @@
 // お年玉 相場計算
+// base=目安の範囲、typical=目安額（調査で最も多かった金額帯に合わせる）。変えるときは pages/otoshidama.html の表・文章も直す
 var OTO_AGES = [
-  {key:"pre",   label:"未就学児（0〜6歳）",      base:[500,1000]},
-  {key:"e1",    label:"小学1〜3年生",            base:[1000,3000]},
-  {key:"e4",    label:"小学4〜6年生",            base:[3000,5000]},
-  {key:"jh",    label:"中学生",                  base:[5000,5000]},
-  {key:"hs",    label:"高校生",                  base:[5000,10000]},
-  {key:"uni",   label:"大学生・専門学校生",      base:[10000,10000]}
+  {key:"pre",   label:"未就学児（0〜6歳）",      base:[500,1000], typical:1000},
+  {key:"e1",    label:"小学1〜3年生",            base:[1000,3000], typical:3000},
+  {key:"e4",    label:"小学4〜6年生",            base:[3000,5000], typical:5000},
+  {key:"jh",    label:"中学生",                  base:[5000,5000], typical:5000},
+  {key:"hs",    label:"高校生",                  base:[5000,10000], typical:10000},
+  {key:"uni",   label:"大学生・専門学校生",      base:[10000,10000], typical:10000}
 ];
 var OTO_REL = {
   own:     {label:"自分の子・孫", factor:1},
@@ -25,8 +26,7 @@ function otoCalc(ageKey, relKey){
   var f = OTO_REL[relKey].factor;
   var min = otoSnap(a.base[0]*f), max = otoSnap(a.base[1]*f);
   if (min > max) min = max;
-  var mid = otoSnap((min+max)/2);
-  return {min:min, max:max, target:mid};
+  return {min:min, max:max, target:otoSnap(a.typical*f)};
 }
 
 // 必要なお札・硬貨の枚数（新札を用意する目安）

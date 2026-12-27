@@ -3,15 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>お年玉の相場計算ツール｜年齢別の金額と合計予算・必要な新札の枚数がわかる｜生活計算</title>
-<meta name="description" content="子どもの学年と関係を選ぶだけでお年玉の相場がわかる無料ツール。あげる相手をリストにすると合計予算と、用意する新札・ポチ袋の数まで計算できます。">
+<title>お年玉の相場【2027年】学年別の早見表と計算ツール｜合計予算・新札の枚数も｜生活計算</title>
+<meta name="description" content="お年玉の目安は小学校低学年3,000円、高学年・中学生5,000円、高校生10,000円。2027年の調査をもとにした学年別の早見表と、合計予算・新札の枚数まで出せる無料の計算ツールです。">
 <link rel="canonical" href="https://seikatsukeisan.com/otoshidama/">
 
-<meta property="og:title" content="お年玉の相場計算ツール｜年齢別の金額と合計予算・必要な新札の枚数がわかる｜生活計算">
-<meta property="og:description" content="子どもの学年と関係を選ぶだけでお年玉の相場がわかる無料ツール。あげる相手をリストにすると合計予算と、用意する新札・ポチ袋の数まで計算できます。">
+<meta property="og:title" content="お年玉の相場【2027年】学年別の早見表と計算ツール｜合計予算・新札の枚数も｜生活計算">
+<meta property="og:description" content="お年玉の目安は小学校低学年3,000円、高学年・中学生5,000円、高校生10,000円。2027年の調査をもとにした学年別の早見表と、合計予算・新札の枚数まで出せる無料の計算ツールです。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://seikatsukeisan.com/otoshidama/">
 <meta property="og:site_name" content="生活計算">
+<meta property="og:image" content="https://seikatsukeisan.com/assets/ogp-otoshidama.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="お年玉の相場 学年別早見表。未就学児1,000円、小学1〜3年生3,000円、小学4〜6年生5,000円、中学生5,000円、高校生10,000円、大学生10,000円">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2346b0">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,6 +51,21 @@
 
 </div>
 
+<div class="card" id="hayami">
+  <h2>お年玉の相場 学年別早見表（2027年）</h2>
+  <div class="tablewrap"><table class="souba">
+<thead><tr><th scope="col">学年</th><th scope="col" class="n">目安額</th><th scope="col" class="n">目安の範囲</th><th scope="col" class="n">友人・知人の子</th><th scope="col" class="n">調査で最多の金額帯</th></tr></thead>
+<tbody>
+<tr><th scope="row">未就学児（0〜6歳）</th><td class="n"><b>1,000円</b></td><td class="n">500〜1,000円</td><td class="n">500円</td><td class="n">1〜1,000円</td></tr>
+<tr><th scope="row">小学1〜3年生</th><td class="n"><b>3,000円</b></td><td class="n">1,000〜3,000円</td><td class="n">2,000円</td><td class="n">2,001〜3,000円</td></tr>
+<tr><th scope="row">小学4〜6年生</th><td class="n"><b>5,000円</b></td><td class="n">3,000〜5,000円</td><td class="n">3,000円</td><td class="n">4,001〜5,000円</td></tr>
+<tr><th scope="row">中学生</th><td class="n"><b>5,000円</b></td><td class="n">5,000円</td><td class="n">3,000円</td><td class="n">4,001〜5,000円</td></tr>
+<tr><th scope="row">高校生</th><td class="n"><b>10,000円</b></td><td class="n">5,000〜10,000円</td><td class="n">5,000円</td><td class="n">9,001〜10,000円</td></tr>
+<tr><th scope="row">大学生・専門学校生</th><td class="n"><b>10,000円</b></td><td class="n">10,000円</td><td class="n">5,000円</td><td class="n">9,001〜10,000円</td></tr>
+</tbody></table></div>
+  <p class="range">目安額と範囲は、自分の子・孫、甥・姪など親戚の子にあげる場合です。「調査で最多の金額帯」は<a href="https://www.intage.co.jp/news/9295/" target="_blank" rel="noopener">インテージ「2027年お年玉調査」</a>によります。「友人・知人の子」は調査の数字ではなく、親戚の子の6割ほどとして当サイトで計算した目安です。</p>
+</div>
+
 <div class="card">
   <h2>お年玉リスト</h2>
   <div id="list"></div>
@@ -55,9 +75,20 @@
 </div>
 
 <div class="card faq">
-  <h2>お年玉の相場とマナー</h2>
-  <h3>年齢別の相場は？</h3>
-  <p>一般的な目安は、未就学児で500〜1,000円、小学校低学年で1,000〜3,000円、高学年で3,000〜5,000円、中学生で5,000円、高校生で5,000〜10,000円、大学生で10,000円ほどです。「学年×500円」や「年齢の半分×1,000円」を目安にする家庭もあります。</p>
+  <h2>学年別のお年玉の金額</h2>
+  <h3>小学1〜3年生（低学年）のお年玉はいくら？</h3>
+  <p>3,000円が目安です。インテージの2027年お年玉調査では、小学校低学年にあげる金額は2,001〜3,000円が最も多くなっています。1,000〜3,000円の範囲で考えるとよいでしょう。</p>
+  <h3>小学4〜6年生（高学年）のお年玉はいくら？</h3>
+  <p>5,000円が目安です。同じ調査で最も多いのは4,001〜5,000円でした。低学年との差を小さくしたい場合は3,000円でもかまいません。</p>
+  <h3>中学生のお年玉はいくら？</h3>
+  <p>5,000円が目安です。調査で最も多いのは4,001〜5,000円で、小学校高学年と同じ金額帯です。</p>
+  <h3>高校生のお年玉はいくら？</h3>
+  <p>10,000円が目安です。調査で最も多いのは9,001〜10,000円でした。人数が多くて負担が大きいときは、5,000円にする考え方もあります。</p>
+  <h3>大学生・専門学校生のお年玉はいくら？</h3>
+  <p>あげる場合は10,000円が目安です。調査で最も多いのは9,001〜10,000円で、高校生と同じ金額帯です。</p>
+  <h3>幼稚園・保育園の子や赤ちゃんのお年玉はいくら？</h3>
+  <p>500〜1,000円が目安です。調査で最も多いのは1〜1,000円でした。小さい子には、お金の代わりにお菓子やおもちゃを渡す方法もあります。</p>
+  <h2 class="next">お年玉のマナー</h2>
   <h3>友人の子どもにもあげる？</h3>
   <p>親戚の子より少なめにするのが一般的です。お互いに子どもがいる場合は「あげた分だけ返ってくる」関係になるので、事前に金額をそろえておくと気を遣わずにすみます。</p>
   <h3>お札の入れ方は？</h3>
@@ -66,14 +97,101 @@
   <p>お年玉は新年のお祝いなので、喪中の家の子どもや、自分が喪中のときは、無地の袋に「お小遣い」「文具代」などと書いて渡すのが一般的です。</p>
   <h3>避けたほうがよい金額は？</h3>
   <p>「4」「9」は死・苦を連想させるため、4,000円や9,000円は避けるのが無難です。</p>
+  <h2 class="next">相場の根拠にした調査</h2>
+  <ul class="src">
+    <li><a href="https://www.intage.co.jp/news/9295/" target="_blank" rel="noopener">株式会社インテージ「2027年お年玉調査」</a>（2026年12月22日発表）<br>全国の15〜79歳の男女5,000人、2026年11月18日〜24日にインターネットで調査。お年玉の予算総額の平均は26,671円で、前年より約11%増えました。</li>
+    <li><a href="https://research.iko-yo.net/solutions/research/14171.html" target="_blank" rel="noopener">いこーよ総研「2027年お年玉調査」</a><br>子育て情報サイト「いこーよ」のモニター740人、2026年12月10日〜23日にインターネットで調査。親がわが子にあげる予定額の平均は2,929円で、3〜5歳は2,294円、6〜8歳は2,820円、9〜11歳は3,837円でした。</li>
+  </ul>
+  <p class="range">最終更新：2026年12月27日</p>
   <p class="range">※相場は一般的な目安です。家庭や地域の慣習がある場合はそちらを優先してください。</p>
 </div>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"お年玉の年齢別の相場は？","acceptedAnswer":{"@type":"Answer","text":"未就学児で500〜1,000円、小学校低学年で1,000〜3,000円、高学年で3,000〜5,000円、中学生で5,000円、高校生で5,000〜10,000円、大学生で10,000円ほどが一般的な目安です。"}},
-{"@type":"Question","name":"お年玉のお札の入れ方は？","acceptedAnswer":{"@type":"Answer","text":"新札を用意し、お札の表を内側にして左から右へ三つ折りにして入れます。"}},
-{"@type":"Question","name":"喪中のときのお年玉は？","acceptedAnswer":{"@type":"Answer","text":"無地の袋に「お小遣い」「文具代」などと書いて渡すのが一般的です。"}}
-]}
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "小学1〜3年生（低学年）のお年玉はいくら？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "3,000円が目安です。インテージの2027年お年玉調査では、小学校低学年にあげる金額は2,001〜3,000円が最も多くなっています。1,000〜3,000円の範囲で考えるとよいでしょう。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "小学4〜6年生（高学年）のお年玉はいくら？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "5,000円が目安です。同じ調査で最も多いのは4,001〜5,000円でした。低学年との差を小さくしたい場合は3,000円でもかまいません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "中学生のお年玉はいくら？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "5,000円が目安です。調査で最も多いのは4,001〜5,000円で、小学校高学年と同じ金額帯です。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "高校生のお年玉はいくら？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "10,000円が目安です。調査で最も多いのは9,001〜10,000円でした。人数が多くて負担が大きいときは、5,000円にする考え方もあります。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "大学生・専門学校生のお年玉はいくら？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "あげる場合は10,000円が目安です。調査で最も多いのは9,001〜10,000円で、高校生と同じ金額帯です。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "幼稚園・保育園の子や赤ちゃんのお年玉はいくら？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "500〜1,000円が目安です。調査で最も多いのは1〜1,000円でした。小さい子には、お金の代わりにお菓子やおもちゃを渡す方法もあります。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "友人の子どもにもあげる？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "親戚の子より少なめにするのが一般的です。お互いに子どもがいる場合は「あげた分だけ返ってくる」関係になるので、事前に金額をそろえておくと気を遣わずにすみます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "お札の入れ方は？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "できるだけ新札を用意し、お札の表（肖像画のある面）を内側にして、左から右へ三つ折りにします。ポチ袋を開いたときに肖像画が正面に来る向きです。年末は銀行の両替機が混むので早めに準備しましょう。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "喪中のときは？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "お年玉は新年のお祝いなので、喪中の家の子どもや、自分が喪中のときは、無地の袋に「お小遣い」「文具代」などと書いて渡すのが一般的です。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "避けたほうがよい金額は？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "「4」「9」は死・苦を連想させるため、4,000円や9,000円は避けるのが無難です。"
+   }
+  }
+ ]
+}
 </script>
 
 <section class="related"><h2>あわせて使いたい計算ツール</h2><div class="tools"><a class="tool" href="../okaeshi/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="20" width="32" height="22" rx="2" fill="var(--blue)"/><rect x="6" y="14" width="36" height="8" rx="2" fill="var(--ink)"/><rect x="21" y="14" width="6" height="28" fill="var(--yellow)"/><path d="M24 14c-3-7-11-8-11-3 0 3 6 3 11 3zM24 14c3-7 11-8 11-3 0 3-6 3-11 3z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="1.5"/></svg><div><b>内祝い・お返し金額計算</b><span>出産・結婚・香典返しなどのお返しの目安額、のし、贈る時期がわかる</span></div></a><a class="tool" href="../shussaniwai/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="19" y="4" width="10" height="6" rx="3" fill="var(--yellow)"/><rect x="16" y="10" width="16" height="5" rx="1.5" fill="var(--ink)"/><rect x="14" y="15" width="20" height="29" rx="6" fill="var(--sky)" stroke="var(--blue)" stroke-width="2.5"/><rect x="16.5" y="27" width="15" height="14.5" rx="4" fill="var(--blue)"/><path d="M20 21h5M20 25h5" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"/></svg><div><b>出産祝いの相場計算</b><span>関係ごとの出産祝いの金額と、贈る時期・のし・その価格帯のギフトがわかる</span></div></a><a class="tool" href="../koden/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="1.5" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/><rect x="12" y="22" width="24" height="4" fill="var(--ink)"/><rect x="12" y="26" width="24" height="3" fill="#9aa0aa"/><path d="M24 9v9M24 33v6" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg><div><b>香典の相場計算</b><span>故人との関係と年代から香典の金額、表書き、香典袋の選び方がわかる</span></div></a><a class="tool" href="../goshugi/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="1.5" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/><rect x="12" y="22" width="24" height="5" fill="var(--blue)"/><path d="M18 24.5c0-6 12-6 12 0s-12 6-12 0z" fill="none" stroke="var(--yellow)" stroke-width="3"/><path d="M20 34l-3 8M28 34l3 8" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round"/></svg><div><b>結婚式のご祝儀の相場計算</b><span>関係・年代・出欠からご祝儀の金額と、ふさわしいご祝儀袋がわかる</span></div></a><a class="tool" href="../petfood/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="22" r="3.2" fill="var(--ink)"/><circle cx="24" cy="19" r="3.2" fill="var(--ink)"/><circle cx="31" cy="22" r="3.2" fill="var(--ink)"/><circle cx="21" cy="25" r="3" fill="var(--ink)"/><circle cx="27" cy="25" r="3" fill="var(--ink)"/><path d="M6 26h36l-4 14a3 3 0 0 1-3 2H13a3 3 0 0 1-3-2z" fill="var(--blue)"/><path d="M6 26h36" stroke="var(--yellow)" stroke-width="4" stroke-linecap="round"/></svg><div><b>犬・猫のフード量計算</b><span>体重・年齢とフードのカロリーから、1日・1回のごはんの量と1か月の消費量がわかる</span></div></a><a class="tool" href="../kabegami/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="20" y="8" width="20" height="34" fill="var(--sky)" stroke="var(--blue)" stroke-width="2"/><path d="M24 14l4 4 4-4 4 4M24 24l4 4 4-4 4 4M24 34l4 4 4-4 4 4" fill="none" stroke="var(--blue)" stroke-width="2"/><rect x="6" y="4" width="16" height="12" rx="6" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="14" cy="10" r="2.5" fill="var(--ink)"/><path d="M14 16v28" stroke="var(--ink)" stroke-width="2.5"/></svg><div><b>壁紙（クロス）の必要量計算</b><span>部屋の広さと天井の高さから、DIYで買う壁紙が何メートル必要かわかる</span></div></a></div></section>

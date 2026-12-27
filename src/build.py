@@ -81,6 +81,12 @@ def page(meta, pages):
         related = f'<section class="related"><h2>あわせて使いたい計算ツール</h2><div class="tools">{items}</div></section>'
     pr = '<p class="prline">本ページはプロモーション（楽天アフィリエイト）を含みます</p>' if meta.get("pr") == "yes" else ""
     robots = '<meta name="robots" content="noindex">' if meta.get("noindex") == "yes" else ""
+    og_image = ""
+    if meta.get("og_image"):
+        og_image = (f'<meta property="og:image" content="{DOMAIN}/assets/{meta["og_image"]}">\n'
+                    '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+                    f'<meta property="og:image:alt" content="{html.escape(meta["og_image_alt"])}">\n'
+                    '<meta name="twitter:card" content="summary_large_image">\n')
     foot_tools = "".join(f'<a href="{rel}{x["path"]}">{html.escape(x["short"])}</a>' for x in tools)
     main_open = "" if p == "" else '<div class="wrap">'
     main_close = "" if p == "" else "</div>"
@@ -100,7 +106,7 @@ def page(meta, pages):
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="{SITE_NAME}">
-<meta name="theme-color" content="#2346b0">
+{og_image}<meta name="theme-color" content="#2346b0">
 <link rel="icon" href="{rel}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
