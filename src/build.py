@@ -17,7 +17,7 @@ SITE_TAGLINE = "暮らしの「いくら？」「どれくらい？」がすぐ�
 ADSENSE_HEAD = ""
 
 # お問い合わせ用のメールアドレス（サイト専用のものを用意して入れる）
-CONTACT_EMAIL = ""
+CONTACT_EMAIL = "yayau201610@gmail.com"
 
 
 def parse(path):
