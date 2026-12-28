@@ -13,8 +13,10 @@ DOMAIN = "https://seikatsukeisan.com"
 SITE_NAME = "生活計算"
 SITE_TAGLINE = "暮らしの「いくら？」「どれくらい？」がすぐわかる"
 
-# AdSense審査に通ったら、ここに <script ...adsbygoogle...> の1行を入れて再ビルドする
-ADSENSE_HEAD = ""
+# AdSense（全ページの head に入れるコードと ads.txt に使う。審査中・掲載中は消さないこと）
+ADSENSE_PUB = "pub-3403629819444922"
+ADSENSE_HEAD = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-{ADSENSE_PUB}" '
+                'crossorigin="anonymous"></script>')
 
 # お問い合わせ用のメールアドレス（サイト専用のものを用意して入れる）
 CONTACT_EMAIL = "yayau201610@gmail.com"
@@ -151,6 +153,7 @@ def main():
     urls = "".join(f"<url><loc>{DOMAIN}/{m['path']}</loc><lastmod>{today}</lastmod></url>" for m in pages if m.get("noindex") != "yes")
     open(os.path.join(OUT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
+    open(os.path.join(OUT, "ads.txt"), "w").write(f"google.com, {ADSENSE_PUB}, DIRECT, f08c47fec0942fa0\n")
     open(os.path.join(OUT, "CNAME"), "w").write("seikatsukeisan.com\n")
     open(os.path.join(OUT, "favicon.svg"), "w").write(FAVICON)
     # Google Search Console の所有権確認ファイル（消さないこと）
